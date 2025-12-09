@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel • Vitalong</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+<div class="brand">Vitalong</div>
+<div class="header-logout"><button id="logout" class="button">Logoff</button></div>
+</header>
+<main class="container">
+<section class="hero">
+<h1>Painel</h1>
+<p>Bem-vinda, Maria Eduarda</p>
+</section>
+<div class="grid">
+<section class="card tall">
+<h2>Protocolo de Ativação Individual</h2>
+<div class="form" style="max-width: 360px">
+  <label for="proto-picker"><h3>Micro Hábito</h3></label>
+  <select id="proto-picker">
+    <option value="Hidratação Cognitiva Matinal">Hidratação Cognitiva Matinal</option>
+    <option value="Caminhada Rápida">Caminhada Rápida</option>
+    <option value="Respiração Guiada">Respiração Guiada</option>
+    <option value="Refeição Consciente">Refeição Consciente</option>
+    <option value="Ritual Pré-sono">Ritual Pré-sono</option>
+  </select>
+</div>
+<div id="proto-view" class="protocol" style="margin-top: 12px">
+<div class="proto-meta">
+<div class="proto-title">PROTOCOLO DE ATIVAÇÃO INDIVIDUAL</div>
+<div>Cliente: <span id="proto-cliente">—</span></div>
+<div>Data de Início: <span id="proto-data">—</span></div>
+<div>Status: <span id="proto-status">Ativo</span></div>
+</div>
+<div class="proto-row">
+<div class="proto-block">
+<h4>BLOCO 1 - O ALVO</h4>
+<p>Micro Hábito Selecionado: <b><span id="proto-habito-val">—</span></b></p>
+<p id="proto-why">Você relatou necessidades de desempenho pela manhã. Este hábito religa seu sistema antes das demandas.</p>
+</div>
+<div class="proto-block">
+<h4>BLOCO 2 - A ESTRATÉGIA TÁTICA</h4>
+<p>Não dependa da força de vontade. Dependa do gatilho.</p>
+<p><b>O GATILHO:</b> <span id="proto-gatilho-val">—</span></p>
+<p><b>A AÇÃO:</b> <span id="proto-acao-val">—</span></p>
+</div>
+</div>
+<div class="proto-row" style="margin-top: 12px">
+<div class="proto-block">
+<h4>BLOCO 3 - GESTÃO DE OBSTÁCULOS</h4>
+<p><b>O Inimigo Previsto:</b> <span id="proto-inimigo-val">—</span></p>
+<p><b>A Contramedida Tática:</b> <span id="proto-contra-val">—</span></p>
+</div>
+<div class="proto-block">
+<h4>BLOCO 4 - O PACTO</h4>
+<p>Estou ciente de que este pequeno passo é o início da retomada da minha funcionalidade.</p>
+<p>Comprometo-me a responder ao check-in diário.</p>
+<p>Próximo Check-in: <span id="proto-checkin-val">—</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="card tall">
+<h2>Pílula Diária</h2>
+  <div class="pill" id="pill">
+    <h3>OPERAÇÃO DIÁRIA (“PÍLULAS” E CHECK‑IN)</h3>
+    <div class="pill-section">
+      <p class="em">Dia 1: A Ciência (Reforço do Porquê)</p>
+    <p>🟡 Pílula Vitalong #01 Bom dia, <span id="pill-nome">Cliente</span>!</p>
+    <p class="muted">Hoje é o dia 1 do seu novo protocolo. Lembre‑se: não estamos buscando perfeição, estamos buscando consistência.</p>
+    <p><b>Insight Rápido:</b> Leva‑se em média 66 dias para automatizar um comportamento, mas a falha só acontece se você desistir dois dias seguidos. Se não fez ontem, faça hoje.</p>
+    <p>👉 <label><input type="checkbox" id="pill1-acao-done"> <b>Ação:</b> Responda com um "✅" se você já executou seu micro hábito hoje.</label></p>
+    </div>
+    <div class="pill-section">
+      <p class="em">Dia 2: A Barreira Mental (Gestão de Obstáculos)</p>
+    <p>🟡 Pílula Vitalong #02</p>
+    <p class="muted">A motivação inicial costuma cair hoje. É normal. O seu cérebro quer economizar energia e vai tentar te convencer de que "só hoje não precisa".</p>
+    <p><b>Dica Tática:</b> Se estiver difícil, reduza a meta pela metade, mas não deixe de fazer. A intenção conta mais que a intensidade agora.</p>
+    <p>👉 <label><input type="checkbox" id="pill2-checkin-done"> <b>Check‑in:</b> Conseguiu executar o gatilho que desenhamos no PDF?</label></p>
+    </div>
+    <div class="pill-section">
+      <p class="em">Bloco 3: O Alvo</p>
+      <p id="pill-b1-insight">—</p>
+      <p>👉<label><input type="checkbox" id="pill-b1-acao-done"> <b>Ação:</b> <span id="pill-b1-acao">—</span></label></p>
+    </div>
+    <div class="pill-section">
+      <p class="em">Dia 4: Consolidação da Estratégia</p>
+      <p id="pill3-dica">—</p>
+      <p>👉 <label><input type="checkbox" id="pill3-acao-done"> <b>Ação:</b> <span id="pill3-acao">—</span></label></p>
+    </div>
+    <div class="pill-section">
+      <p class="em">Dia 5: Gestão de Obstáculos</p>
+      <p id="pill-b3-dica">—</p>
+      <p>👉<label><input type="checkbox" id="pill-b3-checkin-done"> <b>Ação:</b> <span id="pill-b3-checkin">—</span></label></p>
+    </div>
+    <div class="pill-section">
+      <p class="em">Script: A Call de Sexta‑Feira (15 min – O Check‑in)</p>
+    <p><b>Quebra‑gelo (2 min):</b> Como está sua energia hoje de 0 a 10?</p>
+    <p><b>O Fato (3 min):</b> Você conseguiu realizar o micro hábito quantos dias nesta semana?</p>
+    <p><b>A Análise (5 min):</b> O que facilitou? Como podemos repetir isso semana que vem?</p>
+    <p><b>Se Falhou:</b> Qual foi o obstáculo real? Foi tempo ou contexto? Vamos ajustar o gatilho.</p>
+    <p><b>Próximo Passo (5 min):</b> Mantemos o mesmo hábito para consolidar ou aumentamos a dificuldade 10%?</p>
+    </div>
+  </div>
+  </section>
+
+<!-- Questionário removido conforme solicitado -->
+</div>
+</main>
+<footer class="footer">
+<div>© Vitalong</div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var pillNameEl = document.getElementById('pill-nome');
+  var logoutBtn = document.getElementById('logout');
+  var pill1Done = document.getElementById('pill1-acao-done');
+  var pill2Done = document.getElementById('pill2-checkin-done');
+  var pill3Dica = document.getElementById('pill3-dica');
+  var pill3Acao = document.getElementById('pill3-acao');
+  var pill3Done = document.getElementById('pill3-acao-done');
+  var pill3Habito = document.getElementById('pill3-habito');
+  var pill3Why = document.getElementById('pill3-why');
+  var pillNameEl = document.getElementById('pill-nome');
+  var logoutBtn = document.getElementById('logout');
+  var protoPicker = document.getElementById('proto-picker');
+  var protoView = document.getElementById('proto-view');
+  var protoCliente = document.getElementById('proto-cliente');
+  var protoData = document.getElementById('proto-data');
+  var protoHabVal = document.getElementById('proto-habito-val');
+  var protoGatilhoVal = document.getElementById('proto-gatilho-val');
+  var protoAcaoVal = document.getElementById('proto-acao-val');
+  var protoInimigoVal = document.getElementById('proto-inimigo-val');
+  var protoContraVal = document.getElementById('proto-contra-val');
+  var protoCheckinVal = document.getElementById('proto-checkin-val');
+  var protoWhy = document.getElementById('proto-why');
+  var pillB1Insight = document.getElementById('pill-b1-insight');
+  var pillB1Acao = document.getElementById('pill-b1-acao');
+  var pillB2Dica = document.getElementById('pill-b2-dica');
+  var pillB2Checkin = document.getElementById('pill-b2-checkin');
+  var pillB3Dica = document.getElementById('pill-b3-dica');
+  var pillB3Checkin = document.getElementById('pill-b3-checkin');
+  var pillB1AcaoDone = document.getElementById('pill-b1-acao-done');
+  var pillB2CheckinDone = document.getElementById('pill-b2-checkin-done');
+  var pillB3CheckinDone = document.getElementById('pill-b3-checkin-done');
+  var user = null;
+  try { user = localStorage.getItem('vitalong_user'); } catch(_){ }
+  var display = 'Cliente';
+  if (user) {
+    var base = user.split('@')[0].replace(/\./g, ' ');
+    display = base.split(' ').map(function(s){ return s ? s[0].toUpperCase() + s.slice(1) : s; }).join(' ');
+  }
+  if (protoCliente) { protoCliente.textContent = display; }
+  if (pillNameEl) { pillNameEl.textContent = display; }
+  if (protoData) {
+    var d = new Date();
+    var dateStr = d.toLocaleDateString('pt-BR');
+    protoData.textContent = dateStr;
+  }
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', function(){
+      try { localStorage.removeItem('vitalong_user'); } catch(_){ }
+      window.location.href = 'index.html';
+    });
+  }
+  try {
+    var pillsState = JSON.parse(localStorage.getItem('vitalong_pills') || '{}');
+    if (pill1Done && typeof pillsState.pill1 === 'boolean') pill1Done.checked = pillsState.pill1;
+    if (pill2Done && typeof pillsState.pill2 === 'boolean') pill2Done.checked = pillsState.pill2;
+    if (pill3Done && typeof pillsState.pill3 === 'boolean') pill3Done.checked = pillsState.pill3;
+  } catch(_){ }
+  function savePills(){
+    var data = {
+      pill1: pill1Done ? !!pill1Done.checked : false,
+      pill2: pill2Done ? !!pill2Done.checked : false,
+      pill3: pill3Done ? !!pill3Done.checked : false
+    };
+    try { localStorage.setItem('vitalong_pills', JSON.stringify(data)); } catch(_){ }
+  }
+  if (pill1Done) pill1Done.addEventListener('change', savePills);
+  if (pill2Done) pill2Done.addEventListener('change', savePills);
+  if (pill3Done) pill3Done.addEventListener('change', savePills);
+  var HABITOS = {
+    'Hidratação Cognitiva Matinal': {
+      habito: 'Hidratação Cognitiva Matinal',
+      why: 'Você relatou que precisa ativar o cérebro pela manhã. Este hábito religa seu sistema antes das demandas.',
+      gatilho: 'Assim que desligar o alarme do celular.',
+      acao: 'Beber 500 ml de água deixada na cabeceira na noite anterior.',
+      inimigo: 'Esquecer de levar a garrafa para o quarto à noite.',
+      contra: 'Deixar um post-it no espelho escrito "ÁGUA" e preparar a garrafa antes de dormir.',
+      checkin: 'Sexta-feira, às 07:15.',
+      pills: {
+        alvo: '🟡 Pílula: Seu cérebro perde água à noite. Reabastecer cedo melhora clareza e tempo de reação.',
+        estrategia: '🟡 Pílula: Foque no gatilho, não na vontade. Garrafa pronta na noite anterior cria fluxo sem fricção.',
+        obstaculos: '🟡 Pílula: Se esquecer, reduza a meta para 250 ml e recupere consistência amanhã.'
+      }
+    },
+    'Caminhada Rápida': {
+      habito: 'Caminhada Rápida',
+      why: 'Você relatou baixa energia ao iniciar o dia. Movimento leve aumenta a ativação cognitiva.',
+      gatilho: 'Após calçar os sapatos.',
+      acao: 'Caminhar 15 minutos ao ar livre.',
+      inimigo: 'Clima ruim ou falta de tempo.',
+      contra: 'Fazer caminhada indoor ou subir e descer escadas por 10 minutos.',
+      checkin: 'Sexta-feira, às 07:15.',
+      pills: {
+        alvo: '🟡 Pílula: 10–15 min de movimento elevam dopamina e reduzem sonolência matinal.',
+        estrategia: '🟡 Pílula: Deixe tênis visível próximo da cama. Tornar óbvio reduz atrito.',
+        obstaculos: '🟡 Pílula: Chuva? Faça circuito indoor de 10 min com escadas ou polichinelos.'
+      }
+    },
+    'Respiração Guiada': {
+      habito: 'Respiração Guiada',
+      why: 'Você relatou tensão matinal. Respiração reduz carga simpática e melhora foco.',
+      gatilho: 'Logo após sentar na cama.',
+      acao: 'Fazer 2 minutos de respiração 4-4-4-4.',
+      inimigo: 'Esquecimento.',
+      contra: 'Definir alarme “Respirar” 2 minutos após o despertador.',
+      checkin: 'Sexta-feira, às 07:15.',
+      pills: {
+        alvo: '🟡 Pílula: 2 min de respiração em caixa reduz cortisol e prepara foco.',
+        estrategia: '🟡 Pílula: Sente na cama e coloque as mãos sobre o abdômen para sentir o padrão.',
+        obstaculos: '🟡 Pílula: Esqueceu? Faça 1 min agora. Intenção vale mais que intensidade.'
+      }
+    },
+    'Refeição Consciente': {
+      habito: 'Refeição Consciente',
+      why: 'Você relatou comer com distrações. Atenção plena melhora saciedade e regulação.',
+      gatilho: 'Ao se sentar para a primeira refeição do dia.',
+      acao: 'Comer por 10 minutos sem celular, mastigando lentamente.',
+      inimigo: 'Celular na mesa.',
+      contra: 'Deixar o celular em outro cômodo até terminar.',
+      checkin: 'Sexta-feira, às 07:15.',
+      pills: {
+        alvo: '🟡 Pílula: Atenção plena aumenta saciedade e reduz beliscos ao longo do dia.',
+        estrategia: '🟡 Pílula: Monte um “espaço de refeição” sem telas para treinar o contexto.',
+        obstaculos: '🟡 Pílula: Pegou o celular? Coloque-o longe e retome em 30 segundos.'
+      }
+    },
+    'Ritual Pré-sono': {
+      habito: 'Ritual Pré-sono',
+      why: 'Você relatou dificuldade para iniciar o sono. Rotina consistente facilita desligar.',
+      gatilho: '30 minutos antes de deitar.',
+      acao: 'Diminuir luzes, desligar telas e preparar ambiente.',
+      inimigo: 'Trabalho ou telas até tarde.',
+      contra: 'Agendar alarme “Desligar” e preparar quarto às 21:30.',
+      checkin: 'Sexta-feira, às 21:45.',
+      pills: {
+        alvo: '🟡 Pílula: Rotina pré‑sono sinaliza ao cérebro que é hora de desligar.',
+        estrategia: '🟡 Pílula: Luz baixa e sem telas 30 min antes aumentam melatonina endógena.',
+        obstaculos: '🟡 Pílula: Agenda cheia? Faça “modo mínimo”: luz baixa por 10 min.'
+      }
+    }
+  };
+  function aplicar(proto){
+    if (protoHabVal) protoHabVal.textContent = proto.habito;
+    if (protoWhy) protoWhy.textContent = proto.why;
+    if (protoGatilhoVal) protoGatilhoVal.textContent = proto.gatilho;
+    if (protoAcaoVal) protoAcaoVal.textContent = proto.acao;
+    if (protoInimigoVal) protoInimigoVal.textContent = proto.inimigo;
+    if (protoContraVal) protoContraVal.textContent = proto.contra;
+    if (protoCheckinVal) protoCheckinVal.textContent = proto.checkin;
+    if (pillB1Insight) pillB1Insight.textContent = proto.pills.alvo;
+    if (pillB1Acao) pillB1Acao.textContent = proto.acao;
+    if (pillB2Dica) pillB2Dica.textContent = proto.pills.estrategia;
+    if (pillB2Checkin) pillB2Checkin.textContent = 'Conseguiu executar o gatilho: ' + proto.gatilho + '?';
+    if (pillB3Dica) pillB3Dica.textContent = proto.pills.obstaculos;
+    if (pillB3Checkin) pillB3Checkin.textContent = 'Aplicou a contramedida: ' + proto.contra + '?';
+    if (pill3Dica) pill3Dica.textContent = proto.pills.estrategia;
+    if (pill3Acao) pill3Acao.textContent = proto.acao;
+    if (pill3Habito) pill3Habito.textContent = proto.habito;
+    if (pill3Why) pill3Why.textContent = proto.why;
+    if (protoView) protoView.style.display = 'block';
+  }
+  function setHabit(h){
+    var base = HABITOS[h] || HABITOS['Hidratação Cognitiva Matinal'];
+    aplicar(base);
+    try { localStorage.setItem('vitalong_protocolo', JSON.stringify({ habito: h })); } catch(_){ }
+  }
+  var storedProto = null;
+  try { storedProto = localStorage.getItem('vitalong_protocolo'); } catch(_){ }
+  var initialHabit = 'Hidratação Cognitiva Matinal';
+  if (storedProto) {
+    try {
+      var parsed = JSON.parse(storedProto);
+      if (parsed && parsed.habito && HABITOS[parsed.habito]) initialHabit = parsed.habito;
+    } catch(_){ }
+  }
+  if (protoPicker) { protoPicker.value = initialHabit; }
+  setHabit(initialHabit);
+  if (protoPicker) {
+    protoPicker.addEventListener('change', function(){ setHabit(protoPicker.value); });
+  }
+  try {
+    var blockState = JSON.parse(localStorage.getItem('vitalong_block_pills') || '{}');
+    if (pillB1AcaoDone && typeof blockState.b1 === 'boolean') pillB1AcaoDone.checked = blockState.b1;
+    if (pillB2CheckinDone && typeof blockState.b2 === 'boolean') pillB2CheckinDone.checked = blockState.b2;
+    if (pillB3CheckinDone && typeof blockState.b3 === 'boolean') pillB3CheckinDone.checked = blockState.b3;
+  } catch(_){ }
+  function saveBlockPills(){
+    var data = {
+      b1: pillB1AcaoDone ? !!pillB1AcaoDone.checked : false,
+      b2: pillB2CheckinDone ? !!pillB2CheckinDone.checked : false,
+      b3: pillB3CheckinDone ? !!pillB3CheckinDone.checked : false
+    };
+    try { localStorage.setItem('vitalong_block_pills', JSON.stringify(data)); } catch(_){ }
+  }
+  if (pillB1AcaoDone) pillB1AcaoDone.addEventListener('change', saveBlockPills);
+  if (pillB2CheckinDone) pillB2CheckinDone.addEventListener('change', saveBlockPills);
+  if (pillB3CheckinDone) pillB3CheckinDone.addEventListener('change', saveBlockPills);
+});
+</script>
+</body>
+</html>

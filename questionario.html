@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionário • Vitalong</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+<div class="brand">Vitalong</div>
+</header>
+<main class="container">
+<section class="hero">
+<h1>Diagnóstico Vitalong: Mapeamento de Energia e Longevidade</h1>
+<p>Este questionário leva menos de 4 minutos. O objetivo é identificar onde sua bateria está vazando e qual alavanca moveremos primeiro para retomar sua funcionalidade e alta performance.</p>
+</section>
+<section class="card">
+<form id="q-form" class="form">
+<div class="fieldset">
+<div class="legend">Seção 1: Perfil e Contexto Atual</div>
+<div class="question">
+<label>01 - Qual frase melhor define seu momento atual?</label>
+<div class="options">
+<label><input type="radio" name="q1" value="Tenho energia, mas sinto que meu corpo não acompanha minha mente." required> Tenho energia, mas sinto que meu corpo não acompanha minha mente.</label>
+<label><input type="radio" name="q1" value="Sinto um cansaço crônico e chego ao fim do dia sem bateria."> Sinto um cansaço crônico e chego ao fim do dia "sem bateria".</label>
+<label><input type="radio" name="q1" value="Tenho preocupação com meu futuro, mas não priorizo agora."> Tenho preocupação com meu futuro (saúde), mas não consigo priorizar isso agora.</label>
+<label><input type="radio" name="q1" value="Estou bem, quero otimizar performance."> Estou bem, apenas quero otimizar minha performance.</label>
+</div>
+</div>
+<div class="question">
+<label>02 - Em uma escala de 1 a 10, como você avalia sua capacidade produtiva nas últimas 4 horas do seu dia de trabalho?</label>
+<div class="scale">
+<div class="scale-control"><input id="q2" type="range" min="0" max="10" step="1" value="0"><span id="q2-val" class="value">0</span></div>
+<div class="scale-ends">
+<span class="scale-label left">Improdutivo/Exausto</span>
+<span class="scale-label right">Alta Performance</span>
+</div>
+</div>
+</div>
+</div>
+<div class="fieldset">
+<div class="legend">Seção 2: Avaliação da Motivação</div>
+<div class="legend">Pilar A: Saúde</div>
+<div class="question">
+<label>03 - Como seu corpo tem reagido à rotina executiva recente?</label>
+<div class="options">
+<label><input type="radio" name="q3" value="Dores constantes" required> Dores constantes (costas, cabeça, tensão muscular).</label>
+<label><input type="radio" name="q3" value="Baixa imunidade ou alergias frequentes"> Baixa imunidade ou alergias frequentes.</label>
+<label><input type="radio" name="q3" value="Alterações de peso indesejadas"> Alterações de peso indesejadas.</label>
+<label><input type="radio" name="q3" value="Sinto-me bem, sem queixas físicas aparentes"> Sinto-me bem, sem queixas físicas aparentes.</label>
+</div>
+</div>
+
+<div class="legend">Pilar B: Disciplina</div>
+<div class="question">
+<label>04 - O que geralmente faz você abandonar um projeto de saúde no passado?</label>
+<div class="options">
+<label><input type="radio" name="q4" value="Rotina de trabalho engoliu meu tempo" required> A rotina de trabalho "engoliu" meu tempo (reuniões, viagens).</label>
+<label><input type="radio" name="q4" value="Resultados demoraram e desanimei"> Resultados demoraram a aparecer e desanimei.</label>
+<label><input type="radio" name="q4" value="Mudança radical demais"> A mudança era radical demais (tudo ou nada).</label>
+<label><input type="radio" name="q4" value="Falta de cobrança externa"> Falta de cobrança externa ou acompanhamento.</label>
+</div>
+</div>
+<div class="question">
+<label>05 - Se definirmos uma única tarefa de 10 minutos para fazer amanhã, qual a chance de você cumpri-la?</label>
+<div class="scale">
+<div class="scale-control"><input id="q5" type="range" min="0" max="10" step="1" value="0"><span id="q5-val" class="value">0</span></div>
+<div class="scale-ends">
+<span class="scale-label left">Baixa / Provavelmente esquecerei</span>
+<span class="scale-label right">Alta / Compromisso inegociável</span>
+</div>
+</div>
+</div>
+
+<div class="legend">Pilar C: Resiliência</div>
+<div class="question">
+<label>06 - Quando você enfrenta um pico de stress ou um problema difícil no trabalho, qual é sua válvula de escape automática?</label>
+<div class="options">
+<label><input type="radio" name="q6" value="Comida" required> Comida (doces, excessos).</label>
+<label><input type="radio" name="q6" value="Álcool ou Tabaco"> Álcool ou Tabaco.</label>
+<label><input type="radio" name="q6" value="Isolamento social/Irritabilidade"> Isolamento social/Irritabilidade.</label>
+<label><input type="radio" name="q6" value="Sedentarismo"> Sedentarismo (ficar no sofá/cama).</label>
+<label><input type="radio" name="q6" value="Atividade Física ou Meditação"> Atividade Física ou Meditação.</label>
+</div>
+</div>
+</div>
+<div class="fieldset">
+<div class="legend">Seção 3: Avaliação de GAPs de Bons Hábitos</div>
+<div class="question">
+<label>07 - Marque APENAS os itens que hoje são uma VERDADE na sua rotina:</label>
+<div class="options">
+<label><input type="checkbox" name="q7" value="Sono"> Sono: Durmo de 7-8h e acordo descansado(a).</label>
+<label><input type="checkbox" name="q7" value="Movimento"> Movimento: Faço exercício intencional pelo menos 3x na semana.</label>
+<label><input type="checkbox" name="q7" value="Nutrição"> Nutrição: Consigo fazer refeições de qualidade, mesmo na empresa/restaurantes.</label>
+<label><input type="checkbox" name="q7" value="Stress"> Stress: Tenho rituais diários para desligar o cérebro do trabalho.</label>
+<label><input type="checkbox" name="q7" value="Vícios"> Vícios: Não fumo e controlo bem a ingestão de álcool.</label>
+<label><input type="checkbox" name="q7" value="Conexões"> Conexões: Tenho tempo de qualidade com família/amigos sem usar o celular.</label>
+</div>
+</div>
+</div>
+
+<div class="fieldset">
+<div class="legend">Seção 4: O Contrato</div>
+<div class="question">
+<label>08 - Para recuperar sua energia, você estaria disposto a inserir um Micro Hábito de apenas 15 minutos no seu dia, se tiver acompanhamento diário?</label>
+<div class="options">
+<label><input type="radio" name="q8" value="Sim" required> Sim, consigo 15 minutos.</label>
+<label><input type="radio" name="q8" value="Talvez"> Talvez, depende do horário.</label>
+<label><input type="radio" name="q8" value="Não"> Não, minha agenda está 100% bloqueada.</label>
+</div>
+</div>
+<div class="question">
+<label>09 - Qual o melhor canal para receber suas Pílulas Diárias e orientações?</label>
+<div class="options">
+<label><input type="radio" name="q9" value="WhatsApp Texto" required> WhatsApp (Texto).</label>
+<label><input type="radio" name="q9" value="WhatsApp Áudio"> WhatsApp (Áudio).</label>
+<label><input type="radio" name="q9" value="E-mail"> E-mail.</label>
+</div>
+</div>
+</div>
+
+<div class="actions">
+<button type="button" id="q-submit" class="button">Enviar</button>
+<a class="button" href="index.html">Voltar</a>
+</div>
+</form>
+<div id="q-msg" class="msg"></div>
+<div id="q-modal" class="modal">
+  <div class="modal-box">
+    <h3>Grupo de WhatsApp</h3>
+    <p>Use o link abaixo para acessar o grupo. Este link é inválido.</p>
+    <div class="modal-actions">
+      <a class="button" id="q-modal-link" href="https://chat.whatsapp.com/INVALID" target="_blank" rel="noopener">Abrir Grupo</a>
+      <button type="button" id="q-modal-close" class="button">Fechar</button>
+    </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="footer">
+<div>© Vitalong</div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var f = document.getElementById('q-form');
+  var msg = document.getElementById('q-msg');
+  var btn = document.getElementById('q-submit');
+  var q2 = document.getElementById('q2');
+  var q2v = document.getElementById('q2-val');
+  var q5 = document.getElementById('q5');
+  var q5v = document.getElementById('q5-val');
+  var modal = document.getElementById('q-modal');
+  var closeBtn = document.getElementById('q-modal-close');
+  if (q2 && q2v) { q2v.textContent = q2.value; q2.addEventListener('input', function(){ q2v.textContent = q2.value; }); }
+  if (q5 && q5v) { q5v.textContent = q5.value; q5.addEventListener('input', function(){ q5v.textContent = q5.value; }); }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var data = {
+        q1: (document.querySelector('input[name="q1"]:checked')||{}).value || null,
+        q2: parseInt(document.getElementById('q2').value, 10),
+        q3: (document.querySelector('input[name="q3"]:checked')||{}).value || null,
+        q4: (document.querySelector('input[name="q4"]:checked')||{}).value || null,
+        q5: parseInt(document.getElementById('q5').value, 10),
+        q6: (document.querySelector('input[name="q6"]:checked')||{}).value || null,
+        q7: Array.from(document.querySelectorAll('input[name="q7"]:checked')).map(function(i){ return i.value; }),
+        q8: (document.querySelector('input[name="q8"]:checked')||{}).value || null,
+        q9: (document.querySelector('input[name="q9"]:checked')||{}).value || null
+      };
+      try { localStorage.setItem('vitalong_questionario', JSON.stringify(data)); } catch (_) {}
+      if (msg) { msg.textContent = 'Obrigado. Respostas registradas.'; msg.style.color = '#22c55e'; }
+      if (f) { f.reset(); }
+      if (modal) { modal.classList.add('open'); }
+    });
+  }
+  if (closeBtn && modal) { closeBtn.addEventListener('click', function(){ modal.classList.remove('open'); }); }
+  if (modal) { modal.addEventListener('click', function(e){ if (e.target === modal) { modal.classList.remove('open'); } }); }
+});
+</script>
+</body>
+</html>
